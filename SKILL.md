@@ -1,22 +1,22 @@
 ---
-name: dolacreator
-description: "Generate AI images, portrait edits, commercial packshots, and 5s/10s short videos using the independent DolaCreator API (dolacreator.com). Covers pre-flight credit quotes, idempotent task submission, polling, and model selection."
+name: dola-ai-skills
+description: "Dola AI Skills for generating AI images, studio headshots, commercial product packshots, posters, and 5s/10s short videos via the independent DolaCreator API (dolacreator.com). Covers pre-flight credit quotes, idempotent submission, status polling, and prompt recipes."
 user-invokable: true
 ---
 
-# DolaCreator AI Image & Video Skill
+# Dola AI Skills (`dola-ai-skills`)
 
-Use this skill when generating or editing images and short videos via the **DolaCreator** REST API (`https://dolacreator.com`).
+Use these **Dola AI skills** when generating or editing images, portraits, posters, and short videos through the independent **DolaCreator** API (`https://dolacreator.com`).
 
 ## Authentication
 
 Require `DOLACREATOR_API_KEY` (starts with `sk_dola_`, created at `https://dolacreator.com/studio/api-keys`).
-Pass as `Authorization: Bearer $DOLACREATOR_API_KEY`. Never hardcode or log API keys.
+Send as `Authorization: Bearer $DOLACREATOR_API_KEY`. Never hardcode or print keys.
 
 ## Standard 3-Step Workflow
 
-1. **Pre-Flight Quote (`POST /api/generate/quote`)**:
-   - Always quote upfront before charging credits, especially for 10s 1080p videos (300–400 credits) or 2-photo composite videos (250–350 credits).
+1. **Pre-Flight Credit Quote (`POST /api/generate/quote`)**:
+   - Quote exact credit cost before submitting—especially for 10s 1080p videos (300–400 credits) or two-photo composite videos (250–350 credits).
 2. **Submit Idempotent Job (`POST /api/generate/create`)**:
    - Always pass a unique `clientRequestId` (e.g. `req_<uuid>`) so retries never double-deduct credits.
    - `mode`: `0` (Image), `1` (Video), `2` (Edit photo).
@@ -27,15 +27,17 @@ Pass as `Authorization: Bearer $DOLACREATOR_API_KEY`. Never hardcode or log API 
    - Poll every 3–5 seconds until `status` is `completed` or `failed`.
    - Failed tasks refund deducted credits automatically.
 
-## Prompt Guidelines
+## Core Dola AI Skill Prompt Recipes
 
-- For product shots and video ads, state `"keep bottle, cap, and label stationary and readable; reserve clean empty space in the top third; no added text"`.
-- For portraits and two-photo hug videos, specify `"preserve exact facial features, skin texture, and natural proportions"`.
-- Limit 5-second video prompts to one subject, one camera move, and one subtle action.
+- **Product Video & Packshots:** Keep bottle, cap, and label stationary and readable; animate only lighting, shadow, or background prop; reserve clean negative space in the top third (`no added text`).
+- **Two-Photo Hug Video & Portraits:** Preserve exact facial features, skin texture, and natural proportions across both subjects; avoid rapid head turns.
+- **Posters & Branding (e.g. coffee shop logo, fitness poster):** Specify clean layout geometry and reserve typography safe zones rather than baking long text strings into AI pixels.
+- **5-Second Video Rule:** Limit every 5-second shot to one subject, one camera move, and one subtle action.
 
-## Links
+## Official Links
 
-- Docs Hub: https://dolacreator.com/docs
-- API Reference: https://dolacreator.com/docs/api
-- MCP Setup: https://dolacreator.com/dola-ai-mcp
+- GitHub: https://github.com/StrayWang/dola-ai-skills
+- Dola AI Skills Directory: https://dolacreator.com/dola-ai-skills
+- Dola AI MCP Guide: https://dolacreator.com/dola-ai-mcp
+- REST API Reference: https://dolacreator.com/docs/api
 - Pricing: https://dolacreator.com/pricing

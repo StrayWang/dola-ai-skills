@@ -1,18 +1,28 @@
-# DolaCreator — AI Image & Video API, MCP & Agent Skills
+# Dola AI Skills (`dola-ai-skills`)
 
-Official developer documentation, Agent Skill (`SKILL.md`), MCP configuration template, and REST API examples for **[DolaCreator](https://dolacreator.com)** — an independent AI image and short-video workbench.
+Open-source **Dola AI Skills**, Agent Skill definition (`SKILL.md`), MCP configuration template, and REST API examples powered by **[DolaCreator](https://dolacreator.com)** — an independent AI image and short-video workbench.
 
-> **Independence Notice:** DolaCreator (`dolacreator.com`) is an independent platform and is not affiliated with official Dola (`dola.com`). Accounts, API keys (`sk_dola_...`), credits, and billing are managed independently on DolaCreator.
+> **Independence Notice:** DolaCreator (`dolacreator.com`) and `StrayWang/dola-ai-skills` are independently operated for creators and developers exploring Dola AI workflows. They are not affiliated with official Dola (`dola.com`). Accounts, API keys (`sk_dola_...`), credits, and billing are managed independently on DolaCreator.
+
+---
+
+## What Are Dola AI Skills?
+
+**Dola AI Skills** package repeatable image, portrait editing, and 5-second/10-second AI video workflows into clean instructions and API calls that AI coding agents (Claude Code, Cursor, Windsurf, Codex) and developers can invoke reliably—without rewriting aspect ratio, framing, or label-preservation prompts from scratch.
+
+### Included Skill Categories
+- **Dola AI Video Skills:** Two-photo Hug Video (2-step composite + animation), Product Video Ads, Photo Animation, Dance Motion, Talking Photo (silent motion), and Cinematic Text-to-Video.
+- **Dola AI Image & Editing Skills:** Professional Headshots, Commercial Product Photography, Couple/Family Composites, Posters & Coffee Shop Logos, Old Photo Restoration, and Background Swap.
+- **Dola AI Agent & MCP Skills:** Pre-flight credit quoting, idempotent job creation (`clientRequestId`), status polling, and Claude/Cursor MCP integration.
 
 ---
 
 ## Documentation Links
 
-- **Docs Hub:** https://dolacreator.com/docs
-- **REST API Guide:** https://dolacreator.com/dola-ai-api
-- **Technical API Reference:** https://dolacreator.com/docs/api
-- **MCP Integration (Claude / Cursor / Windsurf):** https://dolacreator.com/dola-ai-mcp
-- **AI Skills Directory:** https://dolacreator.com/dola-ai-skills
+- **Dola AI Skills Directory:** https://dolacreator.com/dola-ai-skills
+- **Dola AI MCP Guide:** https://dolacreator.com/dola-ai-mcp
+- **Dola AI API Guide:** https://dolacreator.com/dola-ai-api
+- **REST API Reference:** https://dolacreator.com/docs/api
 - **Studio V2 Infinite Canvas Guide:** https://dolacreator.com/docs/v2
 - **Manage API Keys:** https://dolacreator.com/studio/api-keys
 - **Pricing & Credits:** https://dolacreator.com/pricing
@@ -21,7 +31,12 @@ Official developer documentation, Agent Skill (`SKILL.md`), MCP configuration te
 
 ## Quickstart
 
-### 1. Create an API Key
+```bash
+git clone https://github.com/StrayWang/dola-ai-skills.git
+cd dola-ai-skills
+```
+
+### 1. Create a DolaCreator API Key
 
 1. Sign in at https://dolacreator.com/login
 2. Open https://dolacreator.com/studio/api-keys
@@ -31,7 +46,15 @@ Official developer documentation, Agent Skill (`SKILL.md`), MCP configuration te
 export DOLACREATOR_API_KEY="sk_dola_your_api_key"
 ```
 
-### 2. Run a Node.js or Python Example
+### 2. Install the Dola AI Skill (`SKILL.md`)
+
+Copy [`SKILL.md`](./SKILL.md) into your agent's skills directory (for example `.agents/skills/dola-ai-skills/SKILL.md` or `.claude/skills/dola-ai-skills/SKILL.md`) so Claude Code, Cursor, or Codex can run Dola AI skills automatically.
+
+### 3. Connect MCP (Claude Desktop / Cursor / Windsurf)
+
+Copy [`mcp.example.json`](./mcp.example.json) into your `claude_desktop_config.json` or `.cursor/mcp.json` and replace `sk_dola_your_api_key` with your real key.
+
+### 4. Run Node.js or Python Examples
 
 ```bash
 # Node.js 18+
@@ -40,14 +63,6 @@ node examples/generate.mjs
 # Python 3.9+ (pip install requests)
 python examples/generate.py
 ```
-
-### 3. Connect MCP (Claude Desktop / Cursor / Windsurf)
-
-Copy [`mcp.example.json`](./mcp.example.json) into your `claude_desktop_config.json` or `.cursor/mcp.json` and replace `sk_dola_your_api_key` with your real key.
-
-### 4. Install as an Agent Skill
-
-Copy [`SKILL.md`](./SKILL.md) into your agent's skills directory (e.g. `.agents/skills/dolacreator/SKILL.md` or `.claude/skills/dolacreator/SKILL.md`) so your coding assistant knows exact DolaCreator endpoints, credit quotes, and idempotency rules.
 
 ---
 
@@ -68,10 +83,10 @@ Failed generations are automatically refunded to your DolaCreator balance. Gener
 ## Repository Structure
 
 ```text
-.
-├── README.md                 # Overview & quickstart
-├── SKILL.md                  # Agent Skill definition (Claude Code / Cursor / Codex)
-├── mcp.example.json          # MCP server config template
+dola-ai-skills/
+├── README.md                 # Dola AI Skills overview & quickstart
+├── SKILL.md                  # Installable Agent Skill (Claude Code / Cursor / Codex)
+├── mcp.example.json          # MCP server configuration template
 └── examples/
     ├── generate.mjs          # Node.js fetch example (quote -> create -> poll)
     └── generate.py           # Python requests example (quote -> create -> poll)
