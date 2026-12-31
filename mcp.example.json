@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dolacreator": {
+      "command": "npx",
+      "args": ["-y", "@dolacreator/mcp-server"],
+      "env": {
+        "DOLACREATOR_API_KEY": "sk_dola_your_api_key",
+        "DOLACREATOR_BASE_URL": "https://dolacreator.com"
+      }
+    }
+  }
+}
